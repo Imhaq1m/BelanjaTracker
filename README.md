@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # BelanjaTracker
 =======
 # expense_tracker
