@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import '../data/sample_expenses.dart';
 import '../models/expense.dart';
+import 'services/storage_service.dart';
 import 'screens/expenses_list_screen.dart';
 import 'screens/about_screen.dart';
 
@@ -18,16 +19,30 @@ class _ShellScreenState extends State<ShellScreen> {
   int _tab = 0;
 
   // Own copy so M2 can add/remove (Week 5 lab Step 1 pattern).
-  late List<Expense> _expenses;
+  List<Expense> _expenses = [];
+  bool _loading = true;
 
   @override
   void initState() {
     super.initState();
-    _expenses = List.of(sampleExpenses);
+    _load();
+  }
+
+  // Core item 4: use the saved list if there is one, else the sample data.
+  Future<void> _load() async {
+    final saved = await StorageService.loadExpenses();
+    if (!mounted) return;
+    setState(() {
+      _expenses = saved ?? List.of(sampleExpenses);
+      _loading = false;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_loading) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     return Scaffold(
       body: IndexedStack(
         index: _tab,
