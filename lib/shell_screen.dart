@@ -12,10 +12,11 @@ class ShellScreen extends StatefulWidget {
   const ShellScreen({super.key});
 
   @override
-  State<ShellScreen> createState() => _ShellScreenState();
+  State<ShellScreen> createState() => ShellScreenState();
 }
 
-class _ShellScreenState extends State<ShellScreen> {
+// Public so tests can call addExpense/updateExpense/deleteExpense.
+class ShellScreenState extends State<ShellScreen> {
   int _tab = 0;
 
   // Own copy so M2 can add/remove (Week 5 lab Step 1 pattern).
@@ -36,6 +37,26 @@ class _ShellScreenState extends State<ShellScreen> {
       _expenses = saved ?? List.of(sampleExpenses);
       _loading = false;
     });
+  }
+
+  // CRUD for the shared list — every change is saved straight away.
+  // To be passed down as callbacks once the group agrees on them.
+  Future<void> addExpense(Expense e) async {
+    setState(() => _expenses.add(e));
+    await StorageService.saveExpenses(_expenses);
+  }
+
+  Future<void> updateExpense(Expense e) async {
+    setState(() {
+      final i = _expenses.indexWhere((x) => x.id == e.id);
+      if (i != -1) _expenses[i] = e;
+    });
+    await StorageService.saveExpenses(_expenses);
+  }
+
+  Future<void> deleteExpense(Expense e) async {
+    setState(() => _expenses.removeWhere((x) => x.id == e.id));
+    await StorageService.saveExpenses(_expenses);
   }
 
   @override

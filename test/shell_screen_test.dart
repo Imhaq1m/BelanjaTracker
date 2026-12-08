@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:expense_tracker/models/expense.dart';
+import 'package:expense_tracker/services/storage_service.dart';
 import 'package:expense_tracker/shell_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,5 +43,67 @@ void main() {
     await pumpShell(tester);
 
     expect(find.text('Mamak dinner'), findsOneWidget);
+  });
+
+  group('changing the list', () {
+    const lunch = Expense(
+      id: 'a1',
+      title: 'Nasi lemak',
+      amount: 4.50,
+      category: 'Food',
+      date: '8 Dec 2026',
+    );
+    const bus = Expense(
+      id: 'b2',
+      title: 'Bus to Gombak',
+      amount: 2.50,
+      category: 'Transport',
+      date: '8 Dec 2026',
+    );
+
+    // Start every test from a saved list of one expense: lunch.
+    setUp(() {
+      SharedPreferences.setMockInitialValues({
+        'expenses': jsonEncode([lunch.toJson()]),
+      });
+    });
+
+    ShellScreenState shell(WidgetTester tester) =>
+        tester.state<ShellScreenState>(find.byType(ShellScreen));
+
+    testWidgets('addExpense shows the new expense and saves it',
+        (tester) async {
+      await pumpShell(tester);
+
+      await shell(tester).addExpense(bus);
+      await tester.pump();
+
+      expect(find.text('Bus to Gombak'), findsOneWidget);
+      final saved = await StorageService.loadExpenses();
+      expect(saved!.map((e) => e.id), ['a1', 'b2']);
+    });
+
+    testWidgets('updateExpense replaces the expense with the same id and saves',
+        (tester) async {
+      await pumpShell(tester);
+
+      await shell(tester).updateExpense(lunch.copyWith(title: 'Roti canai'));
+      await tester.pump();
+
+      expect(find.text('Roti canai'), findsOneWidget);
+      expect(find.text('Nasi lemak'), findsNothing);
+      final saved = await StorageService.loadExpenses();
+      expect(saved!.single.title, 'Roti canai');
+    });
+
+    testWidgets('deleteExpense removes the expense and saves', (tester) async {
+      await pumpShell(tester);
+
+      await shell(tester).deleteExpense(lunch);
+      await tester.pump();
+
+      expect(find.text('Nasi lemak'), findsNothing);
+      expect(await StorageService.loadExpenses(), isEmpty);
+    });
   });
 }
