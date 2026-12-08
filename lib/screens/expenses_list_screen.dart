@@ -1,6 +1,3 @@
-// List screen — Week 4 ListView.builder + E2 sort menu + E3 stats.
-// Data comes from Shell. Tap opens detail. Search comes in M2.
-// The + button is the ONLY way to add (pushes the form, no Add tab).
 import 'package:flutter/material.dart';
 import '../models/expense.dart';
 import '../widgets/expense_card.dart';
@@ -17,32 +14,39 @@ class ExpensesListScreen extends StatefulWidget {
 }
 
 class _ExpensesListScreenState extends State<ExpensesListScreen> {
-  // E2 sort menu: small PopupMenuButton (brief Sec 5).
   String _sort = 'Newest';
+  String _query = '';
+  String _filter = 'All';
 
-  // Twist (Topic 6 sheet §4): total per category, plain Dart.
   double _totalFor(String c) => widget.expenses
       .where((e) => e.category == c)
       .fold(0.0, (s, e) => s + e.amount);
 
-  List<Expense> get _sorted {
-    final list = List.of(widget.expenses);
+  List<Expense> get _shown {
+    final q = _query.trim().toLowerCase();
+    final filtered = widget.expenses.where((e) {
+      final matchQ = q.isEmpty || e.title.toLowerCase().contains(q);
+      final matchC = _filter == 'All' || e.category == _filter;
+      return matchQ && matchC;
+    }).toList();
     switch (_sort) {
       case 'Highest amount':
-        list.sort((a, b) => b.amount.compareTo(a.amount));
+        filtered.sort((a, b) => b.amount.compareTo(a.amount));
       case 'Name':
-        list.sort((a, b) => a.title.compareTo(b.title));
-      default: // 'Newest': dummy data is oldest-first, so reverse.
-        return list.reversed.toList();
+        filtered.sort((a, b) => a.title.compareTo(b.title));
+      default:
+        // Sample data is oldest-first, so newest is the reverse.
+        return filtered.reversed.toList();
     }
-    return list;
+    return filtered;
   }
 
   @override
   Widget build(BuildContext context) {
     final foodTotal = _totalFor('Food');
     final miscTotal = _totalFor('Misc');
-    final shown = _sorted;
+    final shown = _shown;
+    final isFiltering = _query.trim().isNotEmpty || _filter != 'All';
 
     return Scaffold(
       appBar: AppBar(
@@ -62,7 +66,30 @@ class _ExpensesListScreenState extends State<ExpensesListScreen> {
       ),
       body: Column(
         children: [
-          // Stat chips row (twist + E3): "Today RM.." / "Food RM..".
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+            child: TextField(
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: 'Search title...',
+                prefixIcon: Icon(Icons.search),
+              ),
+              onChanged: (v) => setState(() => _query = v),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+            child: Wrap(
+              spacing: 8,
+              children: ['All', ...categories].map((c) {
+                return ChoiceChip(
+                  label: Text(c),
+                  selected: _filter == c,
+                  onSelected: (_) => setState(() => _filter = c),
+                );
+              }).toList(),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
             child: Row(
@@ -88,7 +115,6 @@ class _ExpensesListScreenState extends State<ExpensesListScreen> {
               ],
             ),
           ),
-          // Stats card (E3): simple bordered box with labels.
           Container(
             width: double.infinity,
             margin: const EdgeInsets.all(8),
@@ -98,21 +124,22 @@ class _ExpensesListScreenState extends State<ExpensesListScreen> {
               borderRadius: BorderRadius.circular(4),
             ),
             child: Text(
-              'Items: ${widget.expenses.length} · Sort: $_sort\n'
+              'Items: ${shown.length}/${widget.expenses.length} · Sort: $_sort\n'
               'Totals: ${categories.map((c) => '$c RM ${_totalFor(c).toStringAsFixed(2)}').join(' · ')}',
             ),
           ),
           const Divider(color: Colors.black),
           Expanded(
-            // E7 empty state: friendly icon + message when list is empty.
             child: shown.isEmpty
-                ? const Center(
+                ? Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.receipt_long_outlined, size: 48),
-                        SizedBox(height: 8),
-                        Text('No expenses yet'),
+                        const Icon(Icons.receipt_long_outlined, size: 48),
+                        const SizedBox(height: 8),
+                        Text(isFiltering
+                            ? 'No match — try another search'
+                            : 'No expenses yet'),
                       ],
                     ),
                   )

@@ -1,5 +1,4 @@
-// Add/Edit placeholder for Milestone 1 — real Form + validators in M2.
-// Keeps the 4-screen navigation complete without jumping ahead.
+// Placeholder until the M2 form lands, so navigation stays complete.
 import 'package:flutter/material.dart';
 
 class AddEditExpenseScreen extends StatelessWidget {
