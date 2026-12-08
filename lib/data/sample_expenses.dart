@@ -1,4 +1,3 @@
-// Dummy data for Milestone 1 — the 5 sample items from the Topic 6 sheet.
 import '../models/expense.dart';
 
 const List<Expense> sampleExpenses = [

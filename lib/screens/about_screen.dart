@@ -1,5 +1,3 @@
-// About screen — core item 4th screen + E10 team info.
-// Simple labels only.
 import 'package:flutter/material.dart';
 
 class AboutScreen extends StatelessWidget {

@@ -1,12 +1,11 @@
-// Expense model — Week 4 pattern (like Course) + Sec 12 toJson/fromJson.
-// Only plain Dart, no packages.
+// Shared model: Shell, list, detail, form and storage use these exact field names.
 class Expense {
-  final String id; // DateTime.now().millisecondsSinceEpoch.toString()
-  final String title; // e.g. "Mamak dinner"
-  final double amount; // e.g. 12.00, must be > 0
-  final String category; // Food | Transport | Print | Misc (sheet §2)
-  final String date; // e.g. "5 Dec 2026" (String, no package needed)
-  final String note; // e.g. "12 pages", may be empty
+  final String id;
+  final String title;
+  final double amount; // must be > 0 (form validates this)
+  final String category; // one of `categories` below
+  final String date; // plain String to avoid extra date packages
+  final String note;
 
   const Expense({
     required this.id,
@@ -53,7 +52,7 @@ class Expense {
       );
 }
 
-// Fixed categories — Topic 6 sheet: dropdown and chips must agree.
+// Keep in sync with the form dropdown and the list filter chips.
 const List<String> categories = [
   'Food',
   'Transport',
