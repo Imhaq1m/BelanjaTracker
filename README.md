@@ -1,53 +1,63 @@
-# BelanjaTrack
+# BelanjaTracker
 
-A daily expense tracker built with Flutter. It lists your expenses, shows the
-total spent per category, and keeps your data after the app is closed.
+BelanjaTracker is a simple Flutter app for keeping track of daily spending.
+You can see all your expenses in one list, check how much you spent in each
+category, and your data is still there after you close the app.
 
-Topic #6, Team ERROR404.
+This is our project for Topic #6, by Team ERROR404.
 
-## Features
+## What it does
 
-- Expense list with search by title, category filter chips and sorting
-  (newest, highest amount, name)
-- Total per category (Food, Transport, Print, Misc)
-- Expense detail page
-- Add/edit form with validation (title required, amount must be more than 0)
-- Saved on the device with `shared_preferences`, so expenses survive a restart.
-  On first launch the app shows sample data.
-- Bottom navigation with Expenses and About tabs
+- Shows a list of expenses that you can search by title, filter by category
+  and sort by newest, highest amount or name
+- Shows the total spent for each category (Food, Transport, Print, Misc)
+- Opens a detail page when you tap an expense
+- Has a form for adding or editing an expense. The title can't be empty and
+  the amount has to be more than 0.
+- Saves expenses on the device with `shared_preferences`. The first time you
+  open the app it shows some sample data.
+- Has two tabs at the bottom: Expenses and About
 
-## Running it
+## How to run it
+
+Get the packages first:
 
 ```
 flutter pub get
+```
+
+Then run it in Chrome:
+
+```
+flutter run -d chrome
+```
+
+Or on the Android emulator:
+
+```
+flutter emulators --launch Medium_Phone_API_37.0
 flutter run
 ```
 
-Run the tests with:
+## Where things are
 
-```
-flutter test
-```
-
-## Project structure
-
-| Path | What it is |
-|------|------------|
-| `lib/main.dart` | App entry point and theme |
-| `lib/shell_screen.dart` | Bottom navigation; holds the expense list and saves every change |
-| `lib/services/storage_service.dart` | Loads and saves expenses as JSON |
-| `lib/models/expense.dart` | The `Expense` model and the category list |
-| `lib/data/sample_expenses.dart` | Sample data for the first launch |
-| `lib/screens/` | List, detail, add/edit and About screens |
-| `lib/widgets/expense_card.dart` | The card used in the list and detail screens |
+| Path | What's in it |
+|------|--------------|
+| `lib/main.dart` | Starts the app and sets the theme |
+| `lib/shell_screen.dart` | The bottom tabs. It also holds the expense list and saves it after every change. |
+| `lib/services/storage_service.dart` | Loads and saves the expenses as JSON |
+| `lib/models/expense.dart` | The `Expense` class and the list of categories |
+| `lib/data/sample_expenses.dart` | Sample expenses for the first launch |
+| `lib/screens/` | The list, detail, add/edit and About screens |
+| `lib/widgets/expense_card.dart` | The card used in the list and on the detail page |
 
 ## Team
 
 | Member | Part |
 |--------|------|
-| Imran Hakim bin Mohd Norhisham (2317783) | List, search, sort |
-| Nik Muhammad Izzat bin Shamsul Zuhairi (2312511) | Detail, delete |
+| Imran Hakim bin Mohd Norhisham (2317783) | List, search and sort |
+| Nik Muhammad Izzat bin Shamsul Zuhairi (2312511) | Detail and delete |
 | Ahmad Norzakwan bin Norhardi (2317819) | Add/edit form |
-| Mohamad Harith Nazmi bin Mohd Jefri (2315437) | Shell, storage, About |
+| Mohamad Harith Nazmi bin Mohd Jefri (2315437) | Shell, storage and About |
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how the team works on the repo.
+How we work together on the repo is in [CONTRIBUTING.md](CONTRIBUTING.md).
