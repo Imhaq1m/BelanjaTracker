@@ -18,7 +18,8 @@ class ShellScreenState extends State<ShellScreen> {
   int _tab = 0;
 
   // Writable copy so M2 mutations don't touch the shared const list.
-  late List<Expense> _expenses;
+  List<Expense> _expenses = [];
+  bool _loading = true;
 
   @override
   void initState() {
