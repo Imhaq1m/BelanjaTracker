@@ -19,6 +19,7 @@ This is our project for Topic #6, by Team ERROR404.
 ## How to run it
 
 ```
+flutter pub get
 flutter run
 ```
 
