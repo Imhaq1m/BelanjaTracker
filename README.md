@@ -1,8 +1,8 @@
 # BelanjaTracker
 
 BelanjaTracker is a simple Flutter app for keeping track of daily spending.
-You can see all your expenses in one list, check how much you spent in each
-category, and your data is still there after you close the app.
+You can see all your expenses in one list and check how much you spent in
+each category.
 
 This is our project for Topic #6, by Team ERROR404.
 
@@ -14,28 +14,11 @@ This is our project for Topic #6, by Team ERROR404.
 - Opens a detail page when you tap an expense
 - Has a form for adding or editing an expense. The title can't be empty and
   the amount has to be more than 0.
-- Saves expenses on the device with `shared_preferences`. The first time you
-  open the app it shows some sample data.
 - Has two tabs at the bottom: Expenses and About
 
 ## How to run it
 
-Get the packages first:
-
 ```
-flutter pub get
-```
-
-Then run it in Chrome:
-
-```
-flutter run -d chrome
-```
-
-Or on the Android emulator:
-
-```
-flutter emulators --launch Medium_Phone_API_37.0
 flutter run
 ```
 
@@ -59,5 +42,3 @@ flutter run
 | Nik Muhammad Izzat bin Shamsul Zuhairi (2312511) | Detail and delete |
 | Ahmad Norzakwan bin Norhardi (2317819) | Add/edit form |
 | Mohamad Harith Nazmi bin Mohd Jefri (2315437) | Shell, storage and About |
-
-How we work together on the repo is in [CONTRIBUTING.md](CONTRIBUTING.md).
