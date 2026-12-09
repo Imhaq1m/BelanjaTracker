@@ -1,6 +1,4 @@
-// Shell — Week 6 bottom navigation pattern (NavigationBar + IndexedStack).
-// Holds the one shared List<Expense> so add/edit/delete/save (M2) hit one place.
-// FAB (+) on the List tab is the ONLY way to add (no duplicate Add tab).
+// Single source of truth for expenses; add/edit/delete/save land here in M2.
 import 'package:flutter/material.dart';
 import '../data/sample_expenses.dart';
 import '../models/expense.dart';
@@ -19,9 +17,8 @@ class ShellScreen extends StatefulWidget {
 class ShellScreenState extends State<ShellScreen> {
   int _tab = 0;
 
-  // Own copy so M2 can add/remove (Week 5 lab Step 1 pattern).
-  List<Expense> _expenses = [];
-  bool _loading = true;
+  // Writable copy so M2 mutations don't touch the shared const list.
+  late List<Expense> _expenses;
 
   @override
   void initState() {

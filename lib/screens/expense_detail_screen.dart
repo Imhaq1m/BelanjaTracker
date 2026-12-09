@@ -1,5 +1,3 @@
-// Detail screen — Week 6 pattern (like CourseDetailScreen).
-// Simple labels only. Reuses ExpenseCard (2nd place for core item 7).
 import 'package:flutter/material.dart';
 import '../models/expense.dart';
 import '../widgets/expense_card.dart';
