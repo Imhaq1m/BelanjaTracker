@@ -1,7 +1,7 @@
 // Single source of truth for expenses; add/edit/delete/save land here in M2.
 import 'package:flutter/material.dart';
-import '../data/sample_expenses.dart';
-import '../models/expense.dart';
+import 'data/sample_expenses.dart';
+import 'models/expense.dart';
 import 'services/storage_service.dart';
 import 'screens/expenses_list_screen.dart';
 import 'screens/about_screen.dart';
@@ -38,7 +38,7 @@ class ShellScreenState extends State<ShellScreen> {
   }
 
   // CRUD for the shared list — every change is saved straight away.
-  // To be passed down as callbacks once the group agrees on them.
+  // Passed down to ExpensesListScreen as onAdd/onUpdate/onDelete.
   Future<void> addExpense(Expense e) async {
     setState(() => _expenses.add(e));
     await StorageService.saveExpenses(_expenses);
@@ -66,7 +66,12 @@ class ShellScreenState extends State<ShellScreen> {
       body: IndexedStack(
         index: _tab,
         children: [
-          ExpensesListScreen(expenses: _expenses),
+          ExpensesListScreen(
+            expenses: _expenses,
+            onAdd: addExpense,
+            onUpdate: updateExpense,
+            onDelete: deleteExpense,
+          ),
           const AboutScreen(),
         ],
       ),
