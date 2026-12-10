@@ -6,8 +6,19 @@ import 'expense_detail_screen.dart';
 
 class ExpensesListScreen extends StatefulWidget {
   final List<Expense> expenses;
+  // Wired by the shell once it passes its CRUD methods down.
+  // Null-safe: with no callbacks the list still reads and filters fine.
+  final ValueChanged<Expense>? onAdd;
+  final ValueChanged<Expense>? onUpdate;
+  final ValueChanged<Expense>? onDelete;
 
-  const ExpensesListScreen({super.key, required this.expenses});
+  const ExpensesListScreen({
+    super.key,
+    required this.expenses,
+    this.onAdd,
+    this.onUpdate,
+    this.onDelete,
+  });
 
   @override
   State<ExpensesListScreen> createState() => _ExpensesListScreenState();
@@ -149,14 +160,20 @@ class _ExpensesListScreenState extends State<ExpensesListScreen> {
                       final expense = shown[index];
                       return ExpenseCard(
                         expense: expense,
-                        onTap: () {
-                          Navigator.push(
+                        onTap: () async {
+                          // Detail returns true on delete, or an Expense on edit.
+                          final result = await Navigator.push(
                             context,
                             MaterialPageRoute(
                               builder: (_) => ExpenseDetailScreen(
                                   expense: expense),
                             ),
                           );
+                          if (result == true) {
+                            widget.onDelete?.call(expense);
+                          } else if (result is Expense) {
+                            widget.onUpdate?.call(result);
+                          }
                         },
                       );
                     },
@@ -165,13 +182,15 @@ class _ExpensesListScreenState extends State<ExpensesListScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.push(
+        onPressed: () async {
+          // Form pops the new Expense on save, null on cancel.
+          final result = await Navigator.push<Expense>(
             context,
             MaterialPageRoute(
               builder: (_) => const AddEditExpenseScreen(),
             ),
           );
+          if (result != null) widget.onAdd?.call(result);
         },
         child: const Icon(Icons.add),
       ),
