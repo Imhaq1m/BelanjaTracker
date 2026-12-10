@@ -7,6 +7,30 @@ class ExpenseDetailScreen extends StatelessWidget {
 
   const ExpenseDetailScreen({super.key, required this.expense});
 
+  Future<void> _confirmDelete(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Delete expense?'),
+        content: Text('Delete "${expense.title}"?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true && context.mounted) {
+      Navigator.pop(context, true);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -29,7 +53,9 @@ class ExpenseDetailScreen extends StatelessWidget {
             Text('Note: ${expense.note.isEmpty ? '-' : expense.note}'),
             const Divider(color: Colors.black),
             const SizedBox(height: 16),
-            Row(
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
               children: [
                 OutlinedButton(
                   onPressed: () {
@@ -40,7 +66,13 @@ class ExpenseDetailScreen extends StatelessWidget {
                   },
                   child: const Text('Edit'),
                 ),
-                const SizedBox(width: 8),
+                OutlinedButton(
+                  onPressed: () => _confirmDelete(context),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Theme.of(context).colorScheme.error,
+                  ),
+                  child: const Text('Delete'),
+                ),
                 OutlinedButton(
                   onPressed: () => Navigator.pop(context),
                   child: const Text('Back'),
