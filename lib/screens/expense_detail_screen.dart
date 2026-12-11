@@ -1,11 +1,34 @@
 import 'package:flutter/material.dart';
 import '../models/expense.dart';
 import '../widgets/expense_card.dart';
+import 'add_edit_expense_screen.dart';
 
-class ExpenseDetailScreen extends StatelessWidget {
+class ExpenseDetailScreen extends StatefulWidget {
   final Expense expense;
 
   const ExpenseDetailScreen({super.key, required this.expense});
+
+  @override
+  State<ExpenseDetailScreen> createState() => _ExpenseDetailScreenState();
+}
+
+class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
+  Expense? _updatedExpense;
+
+  Expense get expense => _updatedExpense ?? widget.expense;
+
+  Future<void> _editExpense(BuildContext context) async {
+    final updatedExpense = await Navigator.push<Expense>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => AddEditExpenseScreen(expense: expense),
+      ),
+    );
+
+    if (updatedExpense != null && context.mounted) {
+      setState(() => _updatedExpense = updatedExpense);
+    }
+  }
 
   Future<void> _confirmDelete(BuildContext context) async {
     final confirmed = await showDialog<bool>(
@@ -33,6 +56,18 @@ class ExpenseDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return PopScope<Object?>(
+      canPop: _updatedExpense == null,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _updatedExpense != null) {
+          Navigator.pop(context, _updatedExpense);
+        }
+      },
+      child: _buildDetails(context),
+    );
+  }
+
+  Widget _buildDetails(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(expense.title)),
       body: Padding(
@@ -58,12 +93,7 @@ class ExpenseDetailScreen extends StatelessWidget {
               runSpacing: 8,
               children: [
                 OutlinedButton(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                          content: Text('Edit comes in Milestone 2')),
-                    );
-                  },
+                  onPressed: () => _editExpense(context),
                   child: const Text('Edit'),
                 ),
                 OutlinedButton(
@@ -74,7 +104,7 @@ class ExpenseDetailScreen extends StatelessWidget {
                   child: const Text('Delete'),
                 ),
                 OutlinedButton(
-                  onPressed: () => Navigator.pop(context),
+                  onPressed: () => Navigator.pop(context, _updatedExpense),
                   child: const Text('Back'),
                 ),
               ],
