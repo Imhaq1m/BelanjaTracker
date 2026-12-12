@@ -16,6 +16,24 @@ This is our project for Topic #6, by Team ERROR404.
   the amount has to be more than 0.
 - Has two tabs at the bottom: Expenses and About
 
+## Feature checklist
+
+Core spec (all 7):
+
+- [x] 4 screens (list, detail, add/edit form, About) with bottom nav + Navigator
+- [x] One model class (`Expense`, 6 fields), list of objects held in state
+- [x] Full CRUD: add, read (list + detail), edit, delete with confirm dialog
+- [x] Data survives a full restart (`shared_preferences`, JSON)
+- [x] Search-as-you-type + category filter chips on the list
+- [x] Form validation: title required, amount must be > 0
+- [x] Custom widget (`ExpenseCard`) reused in list + detail
+
+Extensions (3 for 4 members):
+
+- [x] E2 Sort menu (Newest / Highest amount / Name)
+- [x] E3 Stats card (count + per-category totals)
+- [x] E7 Empty state (icon + message when list is empty)
+
 ## How to run it
 
 ```
