@@ -54,8 +54,6 @@ class _ExpensesListScreenState extends State<ExpensesListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final foodTotal = _totalFor('Food');
-    final miscTotal = _totalFor('Misc');
     final shown = _shown;
     final isFiltering = _query.trim().isNotEmpty || _filter != 'All';
 
@@ -103,27 +101,19 @@ class _ExpensesListScreenState extends State<ExpensesListScreen> {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
-            child: Row(
-              children: [
-                Container(
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: categories.map((c) {
+                return Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.black),
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  child:
-                      Text('Today RM ${miscTotal.toStringAsFixed(2)}'),
-                ),
-                const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: Colors.black),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Text('Food RM ${foodTotal.toStringAsFixed(2)}'),
-                ),
-              ],
+                  child: Text('$c RM ${_totalFor(c).toStringAsFixed(2)}'),
+                );
+              }).toList(),
             ),
           ),
           Container(
@@ -136,7 +126,7 @@ class _ExpensesListScreenState extends State<ExpensesListScreen> {
             ),
             child: Text(
               'Items: ${shown.length}/${widget.expenses.length} · Sort: $_sort\n'
-              'Totals: ${categories.map((c) => '$c RM ${_totalFor(c).toStringAsFixed(2)}').join(' · ')}',
+              'Total: RM ${widget.expenses.fold(0.0, (s, e) => s + e.amount).toStringAsFixed(2)}',
             ),
           ),
           const Divider(color: Colors.black),
