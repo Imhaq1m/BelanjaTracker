@@ -1,38 +1,15 @@
-# BelanjaTracker
+# BelanjaTracker — CSCI 4311 Group Project
 
-BelanjaTracker is a simple Flutter app for keeping track of daily spending.
-You can see all your expenses in one list and check how much you spent in
-each category.
+Section 1 · Group ERROR404 · Topic 6 — Expense Tracker
 
-This is our project for Topic #6, by Team ERROR404.
+BelanjaTracker is a simple Flutter app for tracking daily expenses and viewing the total spent in each category.
 
-## What it does
+## Members
 
-- Shows a list of expenses that you can search by title, filter by category
-  and sort by newest, highest amount or name
-- Shows the total spent for each category (Food, Transport, Print, Misc)
-- Opens a detail page when you tap an expense
-- Has a form for adding or editing an expense. The title can't be empty and
-  the amount has to be more than 0.
-- Has two tabs at the bottom: Expenses and About
-
-## Feature checklist
-
-Core spec (all 7):
-
-- [x] 4 screens (list, detail, add/edit form, About) with bottom nav + Navigator
-- [x] One model class (`Expense`, 6 fields), list of objects held in state
-- [x] Full CRUD: add, read (list + detail), edit, delete with confirm dialog
-- [x] Data survives a full restart (`shared_preferences`, JSON)
-- [x] Search-as-you-type + category filter chips on the list
-- [x] Form validation: title required, amount must be > 0
-- [x] Custom widget (`ExpenseCard`) reused in list + detail
-
-Extensions (3 for 4 members):
-
-- [x] E2 Sort menu (Newest / Highest amount / Name)
-- [x] E3 Stats card (count + per-category totals)
-- [x] E7 Empty state (icon + message when list is empty)
+1. Imran Hakim bin Mohd Norhisham (2317783) — built: expenses list screen, search-as-you-type, category filter chips, sort menu, stats and per-category totals, empty state, and list callbacks to the shell
+2. Nik Muhammad Izzat bin Shamsul Zuhairi (2312511) — built: expense detail screen, edit flow from detail, and delete with confirmation dialog
+3. Ahmad Norzakwan bin Norhardi (2317819) — built: add/edit expense form, category dropdown, and form validation
+4. Mohamad Harith Nazmi bin Mohd Jefri (2315437) — built: app shell and bottom navigation, shared expense state, `shared_preferences` storage, About screen, and README
 
 ## How to run it
 
@@ -41,23 +18,38 @@ flutter pub get
 flutter run
 ```
 
-## Where things are
+## Demo videos (unlisted — total ~15 min)
 
-| Path | What's in it |
-|------|--------------|
-| `lib/main.dart` | Starts the app and sets the theme |
-| `lib/shell_screen.dart` | The bottom tabs. It also holds the expense list and saves it after every change. |
-| `lib/services/storage_service.dart` | Loads and saves the expenses as JSON |
-| `lib/models/expense.dart` | The `Expense` class and the list of categories |
-| `lib/data/sample_expenses.dart` | Sample expenses for the first launch |
-| `lib/screens/` | The list, detail, add/edit and About screens |
-| `lib/widgets/expense_card.dart` | The card used in the list and on the detail page |
+| Member | Demonstrates | Link |
+|---|---|---|
+| Imran Hakim bin Mohd Norhisham | list, detail, navigation | Pending upload |
+| Nik Muhammad Izzat bin Shamsul Zuhairi | add form + validation | Pending upload |
+| Ahmad Norzakwan bin Norhardi | edit + delete with confirm | Pending upload |
+| Mohamad Harith Nazmi bin Mohd Jefri | search/filter + twist + restart | Pending upload |
 
-## Team
+## Features checklist
 
-| Member | Part |
-|--------|------|
-| Imran Hakim bin Mohd Norhisham (2317783) | List, search and sort |
-| Nik Muhammad Izzat bin Shamsul Zuhairi (2312511) | Detail and delete |
-| Ahmad Norzakwan bin Norhardi (2317819) | Add/edit form |
-| Mohamad Harith Nazmi bin Mohd Jefri (2315437) | Shell, storage and About |
+Core spec:
+
+- [x] 1. Four screens — list, detail, add/edit form, About
+- [x] 2. One model class with 5+ fields
+- [x] 3. Full CRUD — add, read, edit, delete with confirm dialog
+- [x] 4. Data survives a restart (`shared_preferences`)
+- [x] 5. Search / filter on the list
+- [x] 6. Form validation — at least 2 rules
+- [x] 7. One custom widget reused in 2 places
+
+Extensions (required: members - 1):
+
+- [x] E2 Sort menu — Newest / Highest amount / Name
+- [x] E3 Stats card — item count, overall total, and per-category totals
+- [x] E7 Empty state — friendly icon and message when no expenses match
+
+## Contribution table
+
+| Member | Built |
+|---|---|
+| Imran Hakim bin Mohd Norhisham | `lib/screens/expenses_list_screen.dart` — list screen, search, category chips, E2 sort menu, E3 stats/per-category totals, E7 empty state, and add/update/delete callbacks |
+| Nik Muhammad Izzat bin Shamsul Zuhairi | `lib/screens/expense_detail_screen.dart` — detail screen, edit flow, and delete confirmation dialog |
+| Ahmad Norzakwan bin Norhardi | `lib/screens/add_edit_expense_screen.dart` — add/edit form, field controllers, category dropdown, date handling, and validation |
+| Mohamad Harith Nazmi bin Mohd Jefri | `lib/shell_screen.dart`, `lib/services/storage_service.dart`, and `lib/screens/about_screen.dart` — bottom navigation, shared state, persistence, About screen, and README |
