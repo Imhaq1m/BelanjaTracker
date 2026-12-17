@@ -23,8 +23,8 @@ flutter run
 | Member | Demonstrates | Link |
 |---|---|---|
 | Imran Hakim bin Mohd Norhisham | list, detail, navigation | [Watch video](https://youtu.be/NsOq_Z_3nfA) |
-| Nik Muhammad Izzat bin Shamsul Zuhairi | add form + validation | Pending upload |
-| Ahmad Norzakwan bin Norhardi | edit + delete with confirm | Pending upload |
+| Nik Muhammad Izzat bin Shamsul Zuhairi | edit + delete with confirm | Pending upload |
+| Ahmad Norzakwan bin Norhardi | add and edit form + validation | [Watch video](https://youtu.be/VlvXValdQsw) |
 | Mohamad Harith Nazmi bin Mohd Jefri | search/filter + twist + restart | Pending upload |
 
 ## Features checklist
