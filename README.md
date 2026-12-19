@@ -53,3 +53,7 @@ Extensions (required: members - 1):
 | Nik Muhammad Izzat bin Shamsul Zuhairi | `lib/screens/expense_detail_screen.dart` — detail screen, edit flow, and delete confirmation dialog |
 | Ahmad Norzakwan bin Norhardi | `lib/screens/add_edit_expense_screen.dart` — add/edit form, field controllers, category dropdown, date handling, and validation |
 | Mohamad Harith Nazmi bin Mohd Jefri | `lib/shell_screen.dart`, `lib/services/storage_service.dart`, and `lib/screens/about_screen.dart` — bottom navigation, shared state, persistence, About screen, and README |
+
+## Acknowledgement of AI use
+
+AI-assisted tools were used in preparing this project, including OpenCode with Muse Ember and IDE/web AI assistants used by group members. AI output was reviewed, tested with `flutter analyze`, and run before submission; final responsibility remains with the authors. Individual usage details are recorded in each member's signed KICT Declaration on the Use of AI-Assisted Tools submitted on iTaleem.
